@@ -1,3 +1,4 @@
+console.log("😡 WHY AM I STILL USING:", API_BASE);
 import { useState } from 'react';
 import { MessageCircle, X, Send } from 'lucide-react';
 
