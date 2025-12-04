@@ -1,8 +1,9 @@
-import {useEffect, useState } from "react";
+import { useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { Navigation } from "./components/Navigation";
 import { ChatBot } from "./components/ChatBot";
+
 import { HomePage } from "./pages/HomePage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { PartnershipPage } from "./pages/PartnershipPage";
@@ -14,18 +15,13 @@ import Signup from "./pages/Signup";
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  useEffect(() => {
-    fetch('http://localhost:5001/api/message')
-      .then((res) => res.json())
-      .then((data) => setData(data.message))
-      .catch((err) => console.error(err));
-  }, []);
-
   return (
     <ThemeProvider>
       <BrowserRouter>
         <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
           <Routes>
+
+            {/* Redirect Root */}
             <Route
               path="/"
               element={
@@ -36,62 +32,70 @@ function App() {
                 )
               }
             />
+
+            {/* Auth Pages */}
             <Route
               path="/login"
               element={<Login onLoginSuccess={() => setIsLoggedIn(true)} />}
             />
+
             <Route
               path="/signup"
               element={<Signup onSignupSuccess={() => setIsLoggedIn(true)} />}
             />
 
+            {/* Protected Routes */}
             {isLoggedIn && (
               <>
                 <Route
                   path="/home"
                   element={
                     <>
-                      <Navigation currentPage="home" onNavigate={() => {}} />
+                      <Navigation currentPage="home" />
                       <HomePage />
                       <ChatBot />
                     </>
                   }
                 />
+
                 <Route
                   path="/dashboard"
                   element={
                     <>
-                      <Navigation currentPage="dashboard" onNavigate={() => {}} />
+                      <Navigation currentPage="dashboard" />
                       <DashboardPage />
                       <ChatBot />
                     </>
                   }
                 />
+
                 <Route
                   path="/partnership"
                   element={
                     <>
-                      <Navigation currentPage="partnership" onNavigate={() => {}} />
+                      <Navigation currentPage="partnership" />
                       <PartnershipPage />
                       <ChatBot />
                     </>
                   }
                 />
+
                 <Route
                   path="/appointment"
                   element={
                     <>
-                      <Navigation currentPage="appointment" onNavigate={() => {}} />
+                      <Navigation currentPage="appointment" />
                       <AppointmentPage />
                       <ChatBot />
                     </>
                   }
                 />
+
                 <Route
                   path="/ai-feedback"
                   element={
                     <>
-                      <Navigation currentPage="ai-feedback" onNavigate={() => {}} />
+                      <Navigation currentPage="ai-feedback" />
                       <AIFeedbackPage />
                       <ChatBot />
                     </>
@@ -99,6 +103,7 @@ function App() {
                 />
               </>
             )}
+
           </Routes>
         </div>
       </BrowserRouter>
