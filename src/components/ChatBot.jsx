@@ -1,4 +1,3 @@
-console.log("😡 WHY AM I STILL USING:", API_BASE);
 import { useState } from 'react';
 import { MessageCircle, X, Send } from 'lucide-react';
 
@@ -12,8 +11,7 @@ export function ChatBot() {
 
   // Backend URL (Render deployed backend)
   const API_BASE = import.meta.env.VITE_API_BASE_URL;
-
-  console.log("API BASE =", API_BASE);
+  console.log("🔥 API BASE =", API_BASE);
 
   const handleSend = async () => {
     if (!input.trim()) return;
@@ -37,7 +35,7 @@ export function ChatBot() {
         { text: data.reply || "Sorry, I had trouble understanding that.", isBot: true }
       ]);
     } catch (err) {
-      console.log(err);
+      console.log("❌ Chat error:", err);
       setMessages(prev => [
         ...prev,
         { text: "⚠️ Error: Unable to connect to AI service.", isBot: true }
