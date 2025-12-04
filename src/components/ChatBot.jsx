@@ -9,8 +9,10 @@ export function ChatBot() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Backend URL (Netlify -> Render) / Local fallback
-  const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5001";
+  // Backend URL (Render deployed backend)
+  const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
+  console.log("API BASE =", API_BASE);
 
   const handleSend = async () => {
     if (!input.trim()) return;
@@ -21,7 +23,7 @@ export function ChatBot() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE}/api/chat`, {
+      const response = await fetch(`${API_BASE}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: input })
@@ -34,6 +36,7 @@ export function ChatBot() {
         { text: data.reply || "Sorry, I had trouble understanding that.", isBot: true }
       ]);
     } catch (err) {
+      console.log(err);
       setMessages(prev => [
         ...prev,
         { text: "⚠️ Error: Unable to connect to AI service.", isBot: true }
